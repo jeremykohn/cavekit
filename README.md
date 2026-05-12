@@ -91,7 +91,7 @@ Every requirement traced. Every criterion checked.
 AI coding agents are powerful, but they fail the same way every time:
 
 | Failure | What Happens |
-|---------|-------------|
+|---------|--------------|
 | **Context loss** | Agent forgets what it said three steps ago |
 | **No validation** | Code written, never verified against intent |
 | **No parallelism** | One agent, one task, one branch — even when work is independent |
@@ -170,7 +170,7 @@ Dispatches 2–8 parallel subagents to explore the codebase and search the web f
 Creates or imports a **DESIGN.md** design system — a cross-cutting constraint layer enforced across the entire pipeline. Every kit references its design tokens, every task carries a Design Ref, every build result is audited for violations.
 
 | Sub-command | What it does |
-|------------|-------------|
+|-------------|--------------|
 | `/ck:design create` | Generate new DESIGN.md via guided Q&A |
 | `/ck:design import` | Extract DESIGN.md from existing codebase |
 | `/ck:design audit` | Check implementation against DESIGN.md |
@@ -312,7 +312,7 @@ Waves: 2 | Tasks: 5/5
 ```
 
 | Step | What happens |
-|------|-------------|
+|------|--------------|
 | **Compute frontier** | Find all tasks whose dependencies are complete |
 | **Group** | Bundle frontier into work packets by shared files, subsystem, task size |
 | **Dispatch** | Run packets as parallel subagents |
@@ -337,7 +337,7 @@ kits ──────────────────► reviewer approves
 ```
 
 | Finding type | Behavior |
-|-------------|----------|
+|--------------|----------|
 | **Critical** | Must fix before building. Auto-fix loop, up to 2 cycles |
 | **Advisory** | Presented alongside kits at user review gate |
 
@@ -464,7 +464,7 @@ Settings live in two places:
 ### Claude Code
 
 | Command | Phase | What it does |
-|---------|-------|-------------|
+|---------|-------|--------------|
 | `/ck:research` | Research | Multi-agent codebase + web research, produces brief |
 | `/ck:design` | Design | Create, import, audit, or update DESIGN.md |
 | `/ck:sketch` | Draft | Decompose requirements into domain kits |
@@ -481,7 +481,7 @@ Settings live in two places:
 ### CLI
 
 | Command | What it does |
-|---------|-------------|
+|---------|--------------|
 | `cavekit monitor` | Interactive launcher — pick build sites, launch in tmux |
 | `cavekit status` | Show build site progress |
 | `cavekit kill` | Stop all sessions, clean up worktrees |
@@ -531,7 +531,7 @@ Ships with 9 specialized agents (including **design-reviewer** for UI validation
 <summary><strong>All 16 skills</strong></summary>
 
 | Skill | What it covers |
-|-------|---------------|
+|-------|----------------|
 | [Design System](skills/design-system) | Create and maintain DESIGN.md |
 | [UI Craft](skills/ui-craft) | Component patterns, animation, accessibility, review checklist |
 | [Cavekit Writing](skills/cavekit-writing) | Write kits agents can consume |
