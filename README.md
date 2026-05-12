@@ -106,11 +106,11 @@ Cavekit fixes all four.
 Instead of "prompt and pray," Cavekit puts a **specification layer** between your intent and the code.
 
 ```
-                        ┌─── Task 1 ─── Agent A ───┐
-                        │                           │
+                                                       ┌─── Task 1 ─── Agent A ───┐
+                                                       │                          │
 You ── /ck:sketch ──► Kits ── /ck:map ──► Build Site ──┤─── Task 2 ─── Agent B ───┤──► done
-                        │                           │
-                        └─── Task 3 ─── Agent C ───┘
+                                                       │                          │
+                                                       └─── Task 3 ─── Agent C ───┘
 ```
 
 Kits are the source of truth. Agents read them, build from them, validate against them. When something breaks, the system traces the failure back to the kit — not the code.
@@ -142,14 +142,14 @@ Four phases. Each one a slash command.
   RESEARCH         DRAFT            ARCHITECT           BUILD              INSPECT
   ────────         ─────            ─────────           ─────              ───────
   (optional)       "What are we     Break into tasks,   Auto-parallel:     Gap analysis:
-  Multi-agent       building?"      map dependencies,    /ck:make          built vs.
-  codebase +                        organize into        groups work        intended.
-  web research     Produces:        tiered build site    into adaptive      Peer review.
-                   kits with        + dependency graph   subagent packets   Trace to specs.
-  Produces:        R-numbered                            tier by tier
-  research brief   requirements     Produces:                               Produces:
-                                    task graph           Codex reviews      findings report
-                   Codex challenges                      every tier gate
+  Multi-agent       building?"      map dependencies,   /ck:make           built vs.
+  codebase +                        organize into       groups work        intended.
+  web research     Produces:        tiered build site   into adaptive      Peer review.
+                   kits with        + dependency graph  subagent packets   Trace to specs.
+  Produces:        R-numbered                           tier by tier
+  research brief   requirements     Produces:                              Produces:
+                                    task graph          Codex reviews      findings report
+                   Codex challenges                     every tier gate
                    the design
 ```
 
@@ -170,10 +170,10 @@ Dispatches 2–8 parallel subagents to explore the codebase and search the web f
 Creates or imports a **DESIGN.md** design system — a cross-cutting constraint layer enforced across the entire pipeline. Every kit references its design tokens, every task carries a Design Ref, every build result is audited for violations.
 
 | Sub-command | What it does |
-|------------|-------------|
+|-------------|--------------|
 | `/ck:design create` | Generate new DESIGN.md via guided Q&A |
 | `/ck:design import` | Extract DESIGN.md from existing codebase |
-| `/ck:design audit` | Check implementation against DESIGN.md |
+| `/ck:design audit`  | Check implementation against DESIGN.md |
 | `/ck:design update` | Revise DESIGN.md, log to changelog |
 
 ### 1. Draft — define the what
@@ -218,7 +218,7 @@ Pre-flight coverage check validates all acceptance criteria are covered. Then th
   │       ▼                                              │
   │  Validate (build + tests + acceptance criteria)      │
   │       │                                              │
-  │       ├── PASS → commit → mark done → next ──┐      │
+  │       ├── PASS → commit → mark done → next ───┐      │
   │       │                                       │      │
   │       └── FAIL → diagnose → fix → revalidate  │      │
   │                                               │      │
@@ -292,7 +292,7 @@ See [example.md](example.md) for full annotated sessions.
 ```
 ═══ Wave 1 ═══
 3 task(s) ready:
-  T-001: Database schema       (tier 0, deps: none)
+  T-001: Database schema        (tier 0, deps: none)
   T-002: Auth middleware        (tier 0, deps: none)
   T-003: Config loader          (tier 0, deps: none)
 
@@ -312,7 +312,7 @@ Waves: 2 | Tasks: 5/5
 ```
 
 | Step | What happens |
-|------|-------------|
+|------|--------------|
 | **Compute frontier** | Find all tasks whose dependencies are complete |
 | **Group** | Bundle frontier into work packets by shared files, subsystem, task size |
 | **Dispatch** | Run packets as parallel subagents |
@@ -337,7 +337,7 @@ kits ──────► reviewer approves ──────► the design �
 ```
 
 | Finding type | Behavior |
-|-------------|----------|
+|--------------|----------|
 | **Critical** | Must fix before building. Auto-fix loop, up to 2 cycles |
 | **Advisory** | Presented alongside kits at user review gate |
 
@@ -379,8 +379,8 @@ Codex reviews the *previous* tier in the background while Claude builds the *cur
 Tier 0 complete ───────────────────────────► Tier 1 complete
      │                                            │
      └── Codex reviews Tier 0 (background) ──────►│
-                                                   │
-                         Results ready ◄───────────┘
+                                                  │
+                         Results ready ◄──────────┘
                          before gate runs
 ```
 
