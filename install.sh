@@ -25,10 +25,12 @@ fail()  { printf "${RD}✗${R} %s\n" "$1" >&2; exit 1; }
 
 # ─── Header ─────────────────────────────────────────────────────────────────
 
-printf "\n${B}${BL}  ┌──────────────────────────┐${R}\n"
-printf "${B}${BL}  │  C A V E K I T       │${R}\n"
-printf "${B}${BL}  └──────────────────────────┘${R}\n"
-printf "${B}Installer${R}\n\n"
+printf "\n"
+printf "${B}${BL}  ┌─────────────────┐${R}\n"
+printf "${B}${BL}  │  C A V E K I T  │${R}\n"
+printf "${B}${BL}  └─────────────────┘${R}\n"
+printf "${B}Installer${R}"
+printf "\n\n"
 
 # ─── Preflight ──────────────────────────────────────────────────────────────
 
@@ -173,11 +175,11 @@ printf "    cavekit --analytics               Show loop trends\n"
 printf "    cavekit --kill                    Stop sessions\n"
 printf "\n"
 printf "  ${B}Claude:${R}\n"
-printf "    /ck:sketch                    Draft kits\n"
-printf "    /ck:map                Architect build sites\n"
-printf "    /ck:make                    Build from kits\n"
-printf "    /ck:check                  Inspect the build\n"
-printf "    /ck:progress                 Check build progress\n"
+printf "    /ck:sketch                        Draft kits\n"
+printf "    /ck:map                           Architect build sites\n"
+printf "    /ck:make                          Build from kits\n"
+printf "    /ck:check                         Inspect the build\n"
+printf "    /ck:progress                      Check build progress\n"
 printf "\n"
 printf "  ${B}Codex:${R}\n"
 printf "    Synced local plugin via ~/plugins/ck and ~/.agents/plugins/marketplace.json\n"
